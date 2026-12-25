@@ -157,8 +157,10 @@ body {
   }
 }
 
-.glow-ring {
-  position: relative;
+@layer components {
+  .glow-ring {
+    position: relative;
+  }
 }
 
 .glow-ring::before {
