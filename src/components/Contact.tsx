@@ -256,7 +256,7 @@ export function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
-            className="glass-card rounded-3xl p-6 sm:p-8 lg:col-span-7"
+            className="glass-card glow-ring rounded-3xl p-6 sm:p-8 lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -309,7 +309,7 @@ export function Contact() {
                   required
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Flutter Developer opportunity / Project collaboration"
+                  placeholder="Role or project inquiry"
                   className="w-full rounded-xl border border-slate-300/80 bg-white/80 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-900/75 dark:text-white dark:placeholder:text-slate-500"
                 />
               </div>

@@ -1,204 +1,203 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Download,
-  Mail,
-  MapPin,
-  Radio,
-} from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { profile, resumeConfig } from "@/data/portfolio";
 import { TechIcon } from "@/components/TechIcon";
+import { TypingRoles } from "@/components/TypingRoles";
+import { MagneticButton } from "@/components/MagneticButton";
+
+const Hero3DScene = dynamic(
+  () => import("@/components/Hero3DScene").then((mod) => mod.Hero3DScene),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mx-auto flex h-[300px] w-[300px] items-center justify-center sm:h-[380px] sm:w-[380px] lg:h-[420px] lg:w-[420px]">
+        <div className="h-28 w-28 animate-pulse rounded-full border border-cyan-400/30 bg-slate-900/60" />
+      </div>
+    ),
+  }
+);
 
 interface HeroProps {
   resumeAvailable: boolean;
   avatarAvailable: boolean;
 }
 
+const roles = [
+  "Flutter Developer",
+  "Mobile App Developer",
+  "Full-Stack Developer",
+];
+
 const floatingBadges = [
   {
     name: "Flutter",
     iconKey: "flutter",
-    className: "top-4 -left-2 sm:-left-10 animate-float-gentle",
+    className: "top-6 left-0 sm:-left-4 animate-float-gentle",
   },
   {
     name: "Dart",
     iconKey: "dart",
-    className: "top-14 -right-2 sm:-right-8 animate-float-delayed",
+    className: "top-16 right-0 sm:-right-4 animate-float-delayed",
   },
   {
     name: "Firebase",
     iconKey: "flame",
-    className: "bottom-24 -left-3 sm:-left-10 animate-float-delayed",
+    className: "bottom-20 -left-2 sm:-left-6 animate-float-delayed",
   },
   {
     name: "WebSockets",
     iconKey: "radio",
-    className: "bottom-12 -right-2 sm:-right-10 animate-float-gentle",
-  },
-  {
-    name: "Laravel",
-    iconKey: "server",
-    className: "-bottom-3 left-10 sm:left-16 animate-float-gentle",
-  },
-  {
-    name: "REST APIs",
-    iconKey: "globe",
-    className: "-top-6 right-10 sm:right-14 animate-float-delayed",
+    className: "bottom-8 right-0 sm:-right-2 animate-float-gentle",
   },
 ];
 
 export function Hero({ resumeAvailable, avatarAvailable }: HeroProps) {
-  const showAvatarImage = Boolean(profile.avatarImageUrl && avatarAvailable);
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28 lg:pt-24"
+      className="relative flex min-h-[100svh] items-center overflow-x-clip pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-24"
     >
-      {/* Background mesh + subtle architectural grid */}
-      <div className="ambient-mesh pointer-events-none absolute inset-0" />
-      <div className="bg-tech-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,black,transparent)]" />
-      <div className="pointer-events-none absolute top-1/4 -left-24 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl dark:bg-sky-500/20" />
-      <div className="pointer-events-none absolute right-0 bottom-10 h-80 w-80 rounded-full bg-purple-600/15 blur-3xl dark:bg-purple-600/20" />
-
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
-        {/* Left copy */}
+      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        {/* Left Content Column */}
         <div className="lg:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="mb-5 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-sky-500/25 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-cyan-400/25 dark:bg-slate-900/70 dark:text-slate-200"
+            transition={{ duration: 0.42, ease: "easeOut" }}
+            className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-500/25 bg-white/75 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-cyan-400/25 dark:bg-slate-900/70 dark:text-slate-200"
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span>Open to Flutter Developer opportunities</span>
+            <span>Available for Flutter roles</span>
             <span className="hidden text-slate-400 sm:inline">•</span>
             <span className="hidden items-center gap-1 text-slate-500 sm:inline-flex dark:text-slate-400">
               <MapPin className="h-3 w-3" />
-              {profile.location}
+              Noida, India
             </span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: "easeOut" }}
-            className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white"
+            transition={{ duration: 0.5, delay: 0.05, ease: "easeOut" }}
+            className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08] dark:text-white"
           >
-            <span className="block">{profile.displayName}</span>
-            <span className="gradient-text mt-2 block text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.1rem]">
-              {profile.heroTitle}
-            </span>
+            {profile.fullName}
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: "easeOut" }}
-            className="mt-5 text-lg font-medium text-slate-800 sm:text-xl dark:text-slate-100"
+            transition={{ duration: 0.45, delay: 0.12, ease: "easeOut" }}
+            className="mt-3"
           >
-            &ldquo;{profile.tagline}&rdquo;
+            <TypingRoles roles={roles} />
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.18, ease: "easeOut" }}
+            className="gradient-text mt-4 text-xl font-bold leading-snug tracking-tight sm:text-2xl lg:text-[1.75rem]"
+          >
+            {profile.heroTitle}
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-400"
+            transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
+            className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300"
           >
             {profile.heroDescription}
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* Magnetic CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: "easeOut" }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+            className="mt-7 flex flex-wrap items-center gap-3.5"
           >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 via-blue-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:brightness-110"
-            >
-              View My Projects
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </a>
-
-            {resumeAvailable ? (
+            <MagneticButton strength={0.22}>
               <a
-                href={resumeConfig.filePath}
-                download={resumeConfig.fileName}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur-md transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900/75 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition hover:brightness-110"
               >
-                <Download className="h-4 w-4" />
-                Download Resume
+                Explore My Work
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
-            ) : (
-              <a
-                href="#resume"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur-md transition hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900/75 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
-              >
-                <Download className="h-4 w-4" />
-                Download Resume
-              </a>
-            )}
+            </MagneticButton>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-transparent px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800/70 dark:hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-              Contact Me
-            </a>
+            <MagneticButton strength={0.18}>
+              {resumeAvailable ? (
+                <a
+                  href={resumeConfig.filePath}
+                  download={resumeConfig.fileName}
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300/90 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur-md transition hover:border-cyan-400 hover:text-sky-600 dark:border-cyan-400/30 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:border-cyan-300 dark:hover:text-cyan-300"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Resume
+                </a>
+              ) : (
+                <a
+                  href="#resume"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300/90 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur-md transition hover:border-cyan-400 hover:text-sky-600 dark:border-cyan-400/30 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:border-cyan-300 dark:hover:text-cyan-300"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Resume
+                </a>
+              )}
+            </MagneticButton>
           </motion.div>
 
-          {/* Social links & core stack strip */}
+          {/* Social links & core tech pills */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.34, ease: "easeOut" }}
-            className="mt-8 flex flex-wrap items-center gap-5 border-t border-slate-200/80 pt-6 dark:border-slate-800/80"
+            transition={{ duration: 0.45, delay: 0.36, ease: "easeOut" }}
+            className="mt-7 flex flex-wrap items-center gap-4 border-t border-slate-200/80 pt-5 dark:border-slate-800/80"
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <a
                 href={profile.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="glass-card flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:border-sky-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
+                className="glass-card flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:border-cyan-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
               >
-                <TechIcon iconKey="github" className="h-4.5 w-4.5" />
+                <TechIcon iconKey="github" className="h-4 w-4" />
               </a>
               <a
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="glass-card flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:border-sky-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
+                className="glass-card flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:border-cyan-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
               >
-                <TechIcon iconKey="linkedin" className="h-4.5 w-4.5" />
+                <TechIcon iconKey="linkedin" className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${profile.socials.email}`}
                 aria-label="Send email"
-                className="glass-card flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:border-sky-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
+                className="glass-card flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:border-cyan-400 hover:text-sky-600 dark:text-slate-200 dark:hover:text-cyan-300"
               >
-                <Mail className="h-4.5 w-4.5" />
+                <Mail className="h-4 w-4" />
               </a>
             </div>
 
-            <div className="hidden h-6 w-px bg-slate-200 sm:block dark:bg-slate-800" />
+            <div className="hidden h-5 w-px bg-slate-200 sm:block dark:bg-slate-800" />
 
             <div className="flex flex-wrap gap-1.5">
               {profile.primaryTechnologies.slice(0, 6).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md bg-slate-200/60 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800/70 dark:text-slate-300"
+                  className="rounded-md border border-slate-200/80 bg-white/70 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:border-cyan-400/15 dark:bg-slate-900/60 dark:text-cyan-100/85"
                 >
                   {tech}
                 </span>
@@ -207,95 +206,20 @@ export function Hero({ resumeAvailable, avatarAvailable }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Right abstract developer visual with initials avatar & floating tech pills */}
+        {/* Right 3D Interactive Technology Showcase */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.16, ease: "easeOut" }}
-          className="relative mx-auto flex w-full max-w-md items-center justify-center py-6 lg:col-span-5"
+          transition={{ duration: 0.65, delay: 0.14, ease: "easeOut" }}
+          className="relative mx-auto w-full max-w-[420px] lg:col-span-5"
         >
-          {/* Outer orbital ring */}
-          <div className="animate-slow-spin pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-dashed border-sky-500/25 sm:h-[360px] sm:w-[360px] dark:border-cyan-400/20" />
-          <div className="pointer-events-none absolute h-[250px] w-[250px] rounded-full border border-purple-500/20 sm:h-[285px] sm:w-[285px]" />
-
-          {/* Main avatar glass panel */}
-          <div className="glass-card relative z-10 flex w-full max-w-[300px] flex-col items-center rounded-3xl p-6 shadow-2xl shadow-blue-950/15 sm:max-w-[320px] dark:shadow-blue-950/50">
-            <div className="relative mb-5">
-              <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-400/40 via-blue-500/40 to-purple-500/40 blur-lg" />
-              {showAvatarImage && profile.avatarImageUrl ? (
-                <div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-white/80 bg-white shadow-lg ring-2 ring-sky-500/30 dark:border-slate-800 dark:ring-cyan-400/30">
-                  <Image
-                    src={profile.avatarImageUrl}
-                    alt={profile.fullName}
-                    fill
-                    sizes="128px"
-                    className="object-cover object-top"
-                    priority
-                  />
-                </div>
-              ) : (
-                <div
-                  className="relative flex h-32 w-32 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-slate-900 via-blue-950 to-purple-950 shadow-inner"
-                  aria-label={`${profile.fullName} initials avatar`}
-                >
-                  <span className="gradient-text text-4xl font-extrabold tracking-tight">
-                    {profile.initials}
-                  </span>
-                </div>
-              )}
-              <span
-                title="Flutter & Real-Time Developer"
-                className="absolute right-0 bottom-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-sky-500 text-white shadow-md dark:border-[#0a1024]"
-              >
-                <Radio className="h-3.5 w-3.5" />
-              </span>
-            </div>
-
-            <div className="text-center">
-              <p className="text-base font-bold text-slate-900 dark:text-white">
-                {profile.fullName}
-              </p>
-              <p className="mt-0.5 font-mono text-xs text-sky-600 dark:text-cyan-300">
-                1+ yr • Flutter &amp; Real-Time Apps
-              </p>
-            </div>
-
-            {/* Subtle code-architecture snippet motif */}
-            <div className="mt-5 w-full rounded-2xl border border-slate-200/80 bg-slate-950/95 p-3.5 font-mono text-[11px] leading-relaxed text-slate-300 dark:border-slate-700/70">
-              <div className="mb-2 flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-                <span className="ml-auto text-[10px] text-slate-500">
-                  live_stream_bloc.dart
-                </span>
-              </div>
-              <p>
-                <span className="text-purple-400">final</span> stream ={" "}
-                <span className="text-cyan-300">StreamController</span>();
-              </p>
-              <p>
-                <span className="text-sky-400">socket</span>.listen(
-                <span className="text-emerald-300">&apos;pk.battle&apos;</span>);
-              </p>
-              <p>
-                <span className="text-sky-400">rtc</span>.joinRoom(
-                <span className="text-amber-300">roomId</span>);
-              </p>
-            </div>
-
-            {!showAvatarImage ? (
-              <p className="mt-3 text-[10px] text-slate-500 dark:text-slate-400">
-                Replaceable portrait slot — initials avatar active
-              </p>
-            ) : null}
-          </div>
+          <Hero3DScene avatarAvailable={avatarAvailable} />
 
           {/* Floating animated tech badges */}
           {floatingBadges.map((badge) => (
             <div
               key={badge.name}
-              className={`glass-card absolute z-20 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-slate-800 shadow-lg sm:flex dark:text-slate-100 ${badge.className}`}
+              className={`glass-card glow-ring absolute z-30 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-slate-800 shadow-lg sm:flex dark:text-slate-100 ${badge.className}`}
             >
               <TechIcon
                 iconKey={badge.iconKey}
@@ -304,6 +228,32 @@ export function Hero({ resumeAvailable, avatarAvailable }: HeroProps) {
               {badge.name}
             </div>
           ))}
+
+          {/* Floating code snippet pill */}
+          <div className="glass-card animate-float-delayed mx-auto mt-2 w-full max-w-[290px] rounded-2xl p-3 font-mono text-[11px] leading-relaxed text-slate-700 shadow-xl sm:absolute sm:right-2 sm:-bottom-2 sm:mt-0 sm:w-auto sm:max-w-[260px] dark:border-cyan-400/20 dark:bg-[#050c20]/90 dark:text-slate-300">
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-rose-400/80" />
+              <span className="h-2 w-2 rounded-full bg-amber-400/80" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
+              <span className="ml-auto text-[10px] text-slate-400">
+                realtime.dart
+              </span>
+            </div>
+            <p>
+              <span className="text-purple-500 dark:text-purple-400">
+                socket
+              </span>
+              .on(
+              <span className="text-emerald-600 dark:text-emerald-300">
+                &apos;pk.battle&apos;
+              </span>
+              );
+            </p>
+            <p>
+              <span className="text-sky-600 dark:text-cyan-300">stream</span>
+              .add(event);
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>

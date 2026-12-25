@@ -17,9 +17,9 @@ export const profile: ProfileData = {
   initials: "AR",
   title:
     "Flutter Developer | Mobile Application Developer | Real-Time Application Developer",
-  heroTitle: "Flutter Developer | Mobile App Developer",
+  heroTitle: "Engineering Digital Experiences with Code & Creativity.",
   tagline:
-    "Building scalable mobile applications and real-time digital experiences.",
+    "Flutter Developer • Mobile App Developer • Full-Stack Developer",
   heroDescription:
     "I am a Flutter Developer with 1+ year of experience developing cross-platform mobile applications, integrating REST APIs, Firebase services, and real-time communication technologies. I enjoy building user-focused applications, solving complex development challenges, and exploring modern technologies to create scalable digital products.",
   footerTagline: "Building meaningful digital experiences through technology.",
@@ -304,6 +304,7 @@ export const experiences: ExperienceItem[] = [
     role: "Flutter Developer",
     duration: "December 2026 – Present",
     current: true,
+    websiteUrl: "https://www.klifftechnologies.in/",
     companyDescription:
       "Kliff Technologies is an IT services and digital solutions company providing website development, mobile application development, custom software, e-commerce and digital marketing services.",
     technologies: [

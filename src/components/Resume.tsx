@@ -34,7 +34,7 @@ export function Resume({ resumeAvailable }: ResumeProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="glass-card relative mt-12 overflow-hidden rounded-3xl p-6 sm:p-10"
+          className="glass-card glow-ring relative mt-12 overflow-hidden rounded-3xl p-6 sm:p-10"
         >
           <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-sky-500/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-purple-500/15 blur-3xl" />

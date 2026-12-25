@@ -1,5 +1,6 @@
 import { existsSync } from "fs";
 import path from "path";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -36,6 +37,7 @@ export default function HomePage() {
         Skip to main content
       </a>
 
+      <AmbientBackground />
       <Navbar />
 
       <main id="main-content" className="relative overflow-x-clip">

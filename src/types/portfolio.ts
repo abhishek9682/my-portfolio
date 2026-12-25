@@ -61,6 +61,7 @@ export interface ExperienceItem {
   location?: string;
   duration: string;
   current?: boolean;
+  websiteUrl?: string;
   companyDescription?: string;
   technologies: string[];
   responsibilities: string[];
