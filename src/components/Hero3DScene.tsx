@@ -47,9 +47,10 @@ for (let i = 0; i < VERTICES.length; i++) {
   }
 }
 
-export function Hero3DScene({ avatarAvailable }: Hero3DSceneProps) {
+export function Hero3DScene({ avatarAvailable: _avatarAvailable }: Hero3DSceneProps) {
+  void _avatarAvailable;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const showAvatarImage = Boolean(profile.avatarImageUrl && avatarAvailable);
+  const showAvatarImage = Boolean(profile.avatarImageUrl);
 
   useEffect(() => {
     const canvas = canvasRef.current;
