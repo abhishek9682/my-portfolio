@@ -35,7 +35,7 @@ export const profile: ProfileData = {
     "Redis",
     "Kliff RTC",
   ],
-  avatarImageUrl: null,
+  avatarImageUrl: "/profile.jpeg",
   socials: {
     github: "https://github.com/abhishek9682",
     linkedin: "https://www.linkedin.com/in/abhishek-raj-sharma-5b393030b",
