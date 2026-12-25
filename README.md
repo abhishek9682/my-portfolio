@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Abhishek Raj Sharma — Developer Portfolio
 
 Personal portfolio website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lucide React**, and **next-themes**.
@@ -37,3 +38,6 @@ All portfolio data lives in a single typed file: [`src/data/portfolio.ts`](src/d
 2. Import the repository into [Vercel](https://vercel.com/new).
 3. Optionally configure `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CONTACT_ENDPOINT`.
 4. Deploy.
+=======
+# my-portfolio
+>>>>>>> 9073ace9611e6ab8954a5915179b7d908ff5ae3d
